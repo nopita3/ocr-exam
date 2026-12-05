@@ -1,0 +1,18 @@
+{
+  "mcp": {
+    "servers": {
+      "playwright": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "@playwright/mcp@latest",
+          "--headless",
+          "--isolated",
+          "--browser",
+          "chromium"
+        ]
+      }
+    }
+  }
+}

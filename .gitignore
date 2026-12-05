@@ -1,0 +1,7 @@
+# Temporary browser captures and local credentials
+/.playwright-mcp/
+/playwright/.auth/
+/.env
+/.env.*
+!/.env.example
+output/*
