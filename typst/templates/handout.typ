@@ -201,13 +201,9 @@
     row-gutter: 0.55em,
     ..choices.enumerate().map(((i, item)) => {
       let lbl = if i < labels.len() { labels.at(i) } else { str(i + 1) + "." }
-      grid(
-        columns: (1.6em, 1fr),
-        column-gutter: 0.3em,
-        align: (horizon + left, horizon + left),
-        [#lbl],
-        [#item],
-      )
+      pad(left: 1.9em)[
+        #h(-1.9em)#box(width: 1.9em)[#lbl]#item
+      ]
     }),
   )
 }

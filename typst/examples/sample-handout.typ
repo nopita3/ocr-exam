@@ -75,7 +75,7 @@
     source: "A-Level มี.ค. 68",
     space: none,
     choices: ([0], [1.0], [3.0], [5.0], [7.0]),
-    figure: "/output/A-Level/2568/03/images/q004_fig01.png",
+    figure: "/output/physics/A-Level/2568/03/images/q004_fig01.png",
     figure-width: 44%,
   )[
     แรงไม่คงตัวกระทำต่อวัตถุมวล $1.0$ กิโลกรัม ให้เคลื่อนที่ไปตามแนวแรงเป็นเส้นตรงจากตำแหน่ง

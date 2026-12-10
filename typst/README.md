@@ -1,6 +1,6 @@
-# Typst Setup สำหรับเอกสารประกอบการสอนวิชาฟิสิกส์
+# Typst Setup สำหรับเอกสารประกอบการสอนและคลังโจทย์
 
-ชุดตั้งค่า [Typst](https://typst.app/docs/) สำหรับจัดทำชีทสรุปเนื้อหาและโจทย์ฝึกหัดวิชาฟิสิกส์ในโปรเจกต์ `ocr-exam`
+ชุดตั้งค่า [Typst](https://typst.app/docs/) สำหรับจัดทำชีทสรุปเนื้อหาและโจทย์ฝึกหัดหลายวิชาในโปรเจกต์ `ocr-exam`
 
 ## โครงสร้างโฟลเดอร์
 
@@ -10,7 +10,7 @@ typst/
 ├── templates/
 │   └── handout.typ            # เทมเพลตเอกสารประกอบการสอนโทนขาว-ดำ
 ├── examples/
-│   ├── sample-handout.typ     # ตัวอย่างชีทจริง (ดึงโจทย์ A-Level 2568 จาก output/)
+│   ├── sample-handout.typ     # ตัวอย่างชีทจริง (ดึงโจทย์ฟิสิกส์ A-Level 2568 จาก output/physics/)
 │   ├── sample-handout.pdf     # ไฟล์ PDF ตัวอย่างที่คอมไพล์แล้ว
 │   ├── font-calibration.typ   # แผ่นทดสอบเทียบขนาด TH Sarabun New + Latin Modern
 │   └── font-calibration.pdf
@@ -71,9 +71,9 @@ typst compile --root . --font-path typst/fonts path/to/sheet.typ
 
 - `#problem-page(heading-text: none, ..problems)` — จัดโจทย์ **1–3 ข้อต่อหน้า** (หากใส่เกิน 3 ข้อจะแจ้ง error ทันที) และแบ่งพื้นที่ว่างสำหรับเขียนวิธีทำใต้แต่ละข้อให้เท่าๆ กันอัตโนมัติ
 - `#problem(source: none, choices: none, choice-cols: 1, figure: none, figure-width: 42%, space: 6.0cm)[...]` — สร้างโจทย์ 1 ข้อ (เลขข้อตัวธรรมดา, แสดงป้าย `(source)` ที่ต้นประโยค, ตัวเลือกเรียงแนวตั้ง 1 คอลัมน์ด้านซ้าย และหากระบุ `figure:` จะจัดรูปไว้ด้านขวาคู่กับตัวเลือกให้อัตโนมัติ)
-- `#problem-figure("/output/...", width: 45%)` — แทรกรูปประกอบโจทย์จากคลัง `output/` โดยอ้างอิงจาก root ของโปรเจกต์
+- `#problem-figure("/output/<subject>/...", width: 45%)` — แทรกรูปประกอบโจทย์จากคลัง `output/` โดยอ้างอิงจาก root ของโปรเจกต์
 
-### 3. ตัวช่วยฟิสิกส์
+### 3. ตัวช่วยหน่วยวิทยาศาสตร์ (SI)
 
 - `#u("m/s")` — หน่วยแบบตัวตรงในสมการ
 - `#si(9.8, $upright("m/s")^2$)` — ค่าตัวเลขพร้อมหน่วย SI แบบเว้นช่องไฟบาง
