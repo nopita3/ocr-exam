@@ -10,7 +10,8 @@ usage() {
 Usage:
   ./typst/build.sh compile <input.typ> [output.pdf]
   ./typst/build.sh watch   <input.typ> [output.pdf]
-  ./typst/build.sh png     <input.typ> [output-prefix]
+  ./typst/build.sh png        <input.typ> [output-prefix]
+  ./typst/build.sh clean-figs <figures-dir>
   ./typst/build.sh fonts
 
 Examples:
@@ -45,6 +46,11 @@ case "$CMD" in
     PREFIX="${2:-${INPUT%.typ}-page}"
     typst compile --root "${REPO_ROOT}" --font-path "${FONT_DIR}" --format png --ppi 200 "${INPUT}" "${PREFIX}-{p}.png"
     echo "Rendered PNGs: ${PREFIX}-*.png"
+    ;;
+  clean-figs)
+    FIG_DIR="${1:?Missing figures directory}"
+    rm -f "${FIG_DIR}"/*.aux "${FIG_DIR}"/*.log "${FIG_DIR}"/*-visual-qa.json "${FIG_DIR}"/*.pdf "${FIG_DIR}"/contact-sheet.png
+    echo "Cleaned temporary TikZ/QA files in: ${FIG_DIR}"
     ;;
   fonts)
     typst fonts --font-path "${FONT_DIR}" --variants | grep -A 4 -iE "TH Sarabun New|Latin Modern Roman$|Latin Modern Math$"

@@ -66,6 +66,7 @@ If a dependency is missing, ask before downloading or installing it. State the p
 13. Run a design critique gate: decide `keep`, `simplify`, `split`, or `reject` based on visual complexity, figure grammar, label economy, and whether the diagram says one clear thing.
 14. Patch the source or generator. Rerun checks and render after substantial layout changes.
 15. For multiple diagrams, create a contact sheet and inspect it before finalizing.
+16. After all visual QA and contact-sheet checks pass, delete temporary build/QA artifacts (`*.aux`, `*.log`, `*-visual-qa.json`, `contact-sheet.png`, and standalone figure `*.pdf` when embedded as `.png` in Typst handouts) so the output `figures/` folder stays clean with only `.tex` and final `.png` files.
 
 ## Editing Existing Figures
 

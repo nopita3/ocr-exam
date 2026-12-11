@@ -46,6 +46,9 @@ typst/
 # เรนเดอร์ทุกหน้าเป็น PNG (200 PPI) เพื่อตรวจหน้ากระดาษ
 ./typst/build.sh png typst/examples/sample-handout.typ /tmp/preview
 
+# ลบไฟล์ชั่วคราวจากการคอมไพล์ TikZ / QA หลังตรวจเสร็จทุกครั้ง (*.aux, *.log, *-visual-qa.json, *.pdf, contact-sheet.png)
+./typst/build.sh clean-figs typst/output/sound-phenomena/figures
+
 # หรือใช้ Makefile
 make -C typst sample
 make -C typst calibration
