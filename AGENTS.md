@@ -10,7 +10,8 @@
 ├── opencode.json                                  # Pre-configured Playwright MCP for OpenCode
 ├── .agents/skills/
 │   ├── exam-transcriber/SKILL.md                  # Multi-subject PDF -> Markdown + LaTeX transcription
-│   └── tikz-diagrams/SKILL.md                     # Standalone TikZ diagram authoring, compilation, and visual QA
+│   ├── tikz-diagrams/SKILL.md                     # Standalone TikZ diagram authoring, compilation, and visual QA
+│   └── typst-to-docx/SKILL.md                     # Typst teaching handout -> native Word (.docx) converter
 ├── output/                                        # Exam database (populated dynamically; gitignored)
 │   └── <subject>/<exam-type>/<BE-year>/<MM>/      # questions.md, metadata.json, progress.json, images/
 └── typst/                                         # Typst teaching handout system
